@@ -10,7 +10,7 @@
   · 高 DPI 自适应；底栏固定，「开始处理」按钮永远不会被截断
   · 三种配色可切换（政务蓝 / 石墨灰 / 党政红），选择会被记住
 
-作者：史炳立　抖音号 dyrkfcbeufuj　微信号 cn_sbl
+作者：不了的传说　抖音号 dyrkfcbeufuj　微信号 cn_sbl
 """
 
 from __future__ import annotations
