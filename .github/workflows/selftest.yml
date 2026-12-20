@@ -36,8 +36,54 @@ jobs:
           python -m pip install --upgrade pip
           python -m pip install -r requirements.txt
 
+      - name: 记录环境（版本号写进 Job Summary，便于对比失败原因）
+        shell: pwsh
+        run: |
+          $info = @()
+          $info += '### 运行环境'
+          $info += '```'
+          $info += (& python -V 2>&1 | Out-String).Trim()
+          $info += (& python -c "import docx, sys; print('python-docx', docx.__version__); print('platform', sys.platform)" 2>&1 | Out-String).Trim()
+          $info += (& python -m pip list 2>&1 | Out-String).Trim()
+          $info += '```'
+          ($info -join "`n") | Out-File -FilePath $env:GITHUB_STEP_SUMMARY -Append -Encoding utf8
+
       - name: 运行引擎自检（170 项断言）
-        run: python selftest.py
+        shell: pwsh
+        run: |
+          $log = 'selftest.log'
+          python selftest.py 2>&1 | Tee-Object -FilePath $log | Out-Host
+          $code = $LASTEXITCODE
+          $lines = @(Get-Content $log -Encoding UTF8)
+          $fails = @($lines | Where-Object { $_ -match '\[FAIL\]' })
+
+          $md = @()
+          $md += '### 自检结果'
+          $md += "- 退出码：``$code``"
+          $md += "- 失败断言：$($fails.Count) 条"
+          if ($fails.Count -gt 0) {
+            $md += ''
+            $md += '```'
+            $md += ($fails -join "`n")
+            $md += '```'
+          }
+          $md += ''
+          $md += '<details><summary>输出末尾 60 行</summary>'
+          $md += ''
+          $md += '```'
+          $md += (($lines | Select-Object -Last 60) -join "`n")
+          $md += '```'
+          $md += '</details>'
+          ($md -join "`n") | Out-File -FilePath $env:GITHUB_STEP_SUMMARY -Append -Encoding utf8
+
+          if ($code -ne 0) {
+            if ($fails.Count -gt 0) {
+              $fails | Select-Object -First 20 | ForEach-Object { Write-Host "::error::$($_.Trim())" }
+            } else {
+              Write-Host '::error::自检异常退出，未产出 [FAIL] 行，详见日志末尾 60 行'
+            }
+          }
+          exit $code
 
       - name: 命令行冒烟（列出规范档案 / 帮助）
         run: |
