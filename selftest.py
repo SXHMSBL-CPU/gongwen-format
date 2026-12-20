@@ -196,7 +196,10 @@ def jc(p):
 
 
 def main() -> int:
-    tmp = Path(tempfile.mkdtemp(prefix="wf_selftest_"))
+    # resolve() 必须加：CI runner 的 TEMP 是 8.3 短名（C:\Users\RUNNER~1\...），
+    # 而 gui.config_candidates() 会用 resolve() 把短名展开成长名（runneradmin），
+    # 不先归一化就会把同一个路径判成两个不同的路径。
+    tmp = Path(tempfile.mkdtemp(prefix="wf_selftest_")).resolve()
     try:
         sample_dir = tmp / "文档"
         sample_dir.mkdir()
