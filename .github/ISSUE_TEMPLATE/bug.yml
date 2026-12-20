@@ -1,0 +1,89 @@
+name: 问题反馈（格式不对 / 报错 / 崩溃）
+description: 某类文档处理后格式不对、程序报错或崩溃
+title: "[问题] "
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢反馈。**排版类问题必须附一份能复现的最小文档**，否则无法定位
+        （把敏感文字替换成占位文字，只保留出问题的结构即可；另存为 `.docx` 直接拖进这个框里）。
+
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: 提交前确认
+      options:
+        - label: 我已阅读 `使用说明`，且原文件有备份（备份在同目录 `_backup`）
+          required: true
+        - label: 这是格式/功能问题，不是杀软误报（误报另开一条，附杀软名称与报错原文）
+          required: false
+
+  - type: dropdown
+    id: profile
+    attributes:
+      label: 使用的规范标准
+      options:
+        - 党政机关公文格式 GB/T 9704—2012
+        - 公司一般规范
+        - 两套都试过，问题相同
+    validations:
+      required: true
+
+  - type: dropdown
+    id: mode
+    attributes:
+      label: 处理方式
+      options:
+        - 正式处理
+        - 演练（不写文件）
+        - 只体检（--inspect）
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: 工具版本
+      description: 界面右下角「关于」里能看到
+      placeholder: v1.0.0
+    validations:
+      required: true
+
+  - type: textarea
+    id: what
+    attributes:
+      label: 现象与期望
+      description: 哪一段、哪类元素不对？按国标/公司规范应该是什么样？
+      placeholder: |
+        例如：二级标题「（二）加强领导」被排成了三号仿宋，期望是三号楷体_GB2312。
+    validations:
+      required: true
+
+  - type: textarea
+    id: repro
+    attributes:
+      label: 复现步骤 + 最小文档
+      placeholder: |
+        1. 双击 一键Word公文格式规范.exe
+        2. 选「党政机关公文格式」→ 选这个 docx（已拖到下面）
+        3. 点「开始处理」→ 第 2 页二级标题字体不对
+    validations:
+      required: true
+
+  - type: textarea
+    id: env
+    attributes:
+      label: 环境
+      placeholder: |
+        Windows 11 23H2（64 位）
+        Microsoft Word 2021（只有 .doc 转 .docx 时才需要）
+        已安装字体：方正小标宋简体 / 仿宋_GB2312 / 楷体_GB2312 / 黑体 / 宋体
+      render: text
+
+  - type: textarea
+    id: log
+    attributes:
+      label: 处理日志
+      description: 界面「处理结果」里的内容（或命令行输出），含告警时务必贴上
+      render: text

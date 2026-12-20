@@ -1,0 +1,45 @@
+name: 自检 CI
+
+# 每次推送/PR 自动跑一遍引擎自检，用断言证明排版规则没被改坏。
+# 自检只依赖 python-docx 与 tkinter，不调用 Word COM，可在无 Word 的 runner 上运行。
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  selftest:
+    name: 引擎自检（Windows / Python 3.12）
+    runs-on: windows-latest
+    timeout-minutes: 15
+    env:
+      # 自检输出含中文，强制 UTF-8 避免 runner 控制台编码报错
+      PYTHONUTF8: "1"
+      PYTHONIOENCODING: utf-8
+    steps:
+      - name: 检出代码
+        uses: actions/checkout@v4
+
+      - name: 安装 Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: 安装依赖
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt
+
+      - name: 运行引擎自检（170 项断言）
+        run: python selftest.py
+
+      - name: 命令行冒烟（列出规范档案 / 帮助）
+        run: |
+          python word_format.py --list-profiles
+          python word_format.py --help > $null

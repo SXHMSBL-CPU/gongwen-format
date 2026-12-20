@@ -1,0 +1,11 @@
+blank_issues_enabled: true
+contact_links:
+  - name: 使用说明与常见问题
+    url: https://github.com/SXHMSBL-CPU/gongwen-format/blob/main/使用说明.html
+    about: 先看这里：三步上手、两套规范的区别、演练模式、备份与还原
+  - name: 国标条款对照与实现说明
+    url: https://github.com/SXHMSBL-CPU/gongwen-format/blob/main/规范说明.md
+    about: GB/T 9704—2012 每一条对应到工具的哪个行为、以及未实现的要素
+  - name: 下载最新版本
+    url: https://github.com/SXHMSBL-CPU/gongwen-format/releases
+    about: exe、源码包与 SHA256 校验值

@@ -1,5 +1,6 @@
 # 一键Word公文格式规范 · Gongwen Format Tool
 
+[![自检CI](https://github.com/SXHMSBL-CPU/gongwen-format/actions/workflows/selftest.yml/badge.svg)](https://github.com/SXHMSBL-CPU/gongwen-format/actions/workflows/selftest.yml)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 [![Platform](https://img.shields.io/badge/platform-Windows%2010%2F11-lightgrey.svg)]()
 [![Python](https://img.shields.io/badge/python-3.9%2B-blue.svg)]()
