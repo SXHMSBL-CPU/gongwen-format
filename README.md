@@ -62,7 +62,7 @@
 3. 原文件自动备份到同目录 `_backup`
 
 📥 **GitHub Releases（永久有效）**：<https://github.com/SXHMSBL-CPU/gongwen-format/releases>
-📥 **国内下载（蓝奏云，免登录取件）**：<https://wwats.lanzoum.com/i67rn4kcrfti>　密码：`4gqs`
+📥 **国内下载（蓝奏云，免登录取件）**：<https://wwats.lanzoum.com/ikquD4kcrzuj>　密码：`gopo`
 
 > 首次运行若被杀软误报：这是 PyInstaller 单文件打包的常见现象，加白名单即可；也可从源码自行打包（见下）。
 
