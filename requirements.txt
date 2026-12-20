@@ -1,0 +1,10 @@
+# Word 文档格式规范工具 —— 运行依赖
+#
+# 安装：pip install -r requirements.txt
+# 说明：图形界面与核心引擎只依赖以下两项；打包 exe 另需 pyinstaller。
+
+python-docx>=1.1.0
+pywin32>=306; sys_platform == "win32"
+
+# 可选：打包免安装 exe（python build_exe.py 会自动安装）
+# pyinstaller>=6.0

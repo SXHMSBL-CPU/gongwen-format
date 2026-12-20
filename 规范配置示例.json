@@ -1,0 +1,55 @@
+{
+  "_说明": "word_format.py / 图形界面的配置文件示例。用法：python word_format.py \"D:\\文档\" --profile gb9704 --config 规范配置示例.json 。只写需要改的字段，未写的沿用所选标准档案的默认值；以 _ 开头的键是注释，程序会忽略。",
+
+  "_优先级": "标准档案默认值 < 本配置文件 < 命令行显式参数",
+  "_注意": "若同时用 --profile gb9704 和本文件，下面的 levels 会覆盖该档案的层级设置；只想改一项时建议把整个 levels 段删掉，改用命令行参数（如 --l3-space）。",
+
+  "profile": "company",
+
+  "numbering": "normalize",
+  "fill_missing": false,
+  "l3_space": "space",
+  "skip_toc": true,
+  "clear_left_indent": false,
+  "clear_char_format": true,
+  "max_heading_chars": 0,
+  "do_title": true,
+  "do_blank_line": true,
+  "convert_doc": true,
+  "latin_font": "Times New Roman",
+
+  "_落款说明": "signature_mode：simple 按固定右缩进（公司规范）／seal 加盖印章（日期右空四字、署名以日期为准居中）／no_seal 不加盖印章（署名右空二字、日期首字右移二字）",
+  "do_signature": true,
+  "signature_mode": "simple",
+  "signature_indent_chars": 2,
+  "date_indent_chars": 2,
+
+  "_主送机关说明": "true 时把标题后以「：」结尾的机关行按居左顶格处理（GB/T 9704 7.3.2）",
+  "recipient_top": false,
+
+  "_表头说明": "header_rows=表头行数（0 为不处理）；表头加粗、跨页时重复标题行",
+  "header_rows": 1,
+  "header_bold": true,
+  "header_repeat": true,
+
+  "_页码说明": "4 号（14 磅）半角宋体阿拉伯数字；单页码居右、双页码居左（自动启用奇偶页不同）；page_number_dash=true 时显示为 — 1 —；page_number_indent_chars 为距版心边空几字",
+  "page_number": true,
+  "page_number_size": 14,
+  "page_number_dash": false,
+  "page_number_indent_chars": 0,
+
+  "_版式说明": "chars_per_line>0 时压缩字符间距以严格每行 N 字（需该档案自带页面设置）",
+  "_page_setup说明": "公司档案默认为 null（不改动页面）。若要强制关闭 GB 档案的页面设置，加一行 \"page_setup\": null 即可；下面是 GB 档案自带的值，一般不用写",
+  "chars_per_line": 0,
+  "_page_setup示例（GB 档案自带，勿随意覆盖）": {
+    "page_w_mm": 210.0, "page_h_mm": 297.0,
+    "top_mm": 37.0, "bottom_mm": 35.0,
+    "left_mm": 28.0, "right_mm": 26.0,
+    "footer_mm": 28.0
+  },
+
+  "_levels说明": "0=大标题　1=一级「一、」　2=二级「（一）」　3=三级「1.」　4=四级「（1）」　8=大标题后的空行　9=正文　10=署名　11=成文日期",
+
+  "_table_style说明": "表格数据行样式；行距为「最小值」，公司档案 12 磅、GB 档案 16 磅",
+  "_header_style说明": "表头行样式（与数据行同字号，仅加粗）"
+}

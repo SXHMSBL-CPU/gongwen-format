@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>一键Word公文格式规范 · 使用说明</title>
+<style>
+  :root{
+    --accent:#1a5fb4; --accent-d:#14498c; --accent-l:#e8f0fb;
+    --bg:#eef1f6; --card:#fff; --border:#d5dce6;
+    --text:#1f2733; --muted:#6b7684; --ok:#17663a;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:var(--bg); color:var(--text);
+    font:16px/1.75 "Microsoft YaHei UI","Microsoft YaHei","PingFang SC",system-ui,sans-serif;
+  }
+  header{background:var(--accent); color:#fff; padding:28px 24px}
+  .wrap{max-width:920px; margin:0 auto}
+  header h1{margin:0 0 8px; font-size:26px; letter-spacing:.5px}
+  header .sub{color:#c9dcf5; font-size:14px; line-height:1.9}
+  header .sub b{color:#fff; font-weight:600}
+  main{max-width:920px; margin:22px auto 60px; padding:0 16px}
+  .card{
+    background:var(--card); border:1px solid var(--border); border-radius:10px;
+    padding:22px 26px; margin:16px 0; box-shadow:0 1px 2px rgba(23,38,63,.04);
+  }
+  h2{
+    font-size:19px; margin:2px 0 14px; padding-left:12px;
+    border-left:5px solid var(--accent); line-height:1.3;
+  }
+  h3{font-size:16px; margin:20px 0 8px; color:var(--accent-d)}
+  p{margin:10px 0}
+  ul,ol{margin:10px 0; padding-left:26px}
+  li{margin:6px 0}
+  code{
+    background:#f2f5f9; border:1px solid var(--border); border-radius:4px;
+    padding:1px 6px; font-family:Consolas,"Courier New",monospace; font-size:14px;
+  }
+  table{width:100%; border-collapse:collapse; margin:14px 0; font-size:15px}
+  th,td{border:1px solid var(--border); padding:9px 12px; text-align:left; vertical-align:top}
+  th{background:var(--accent-l); color:var(--accent-d); font-weight:600}
+  tbody tr:nth-child(even){background:#fbfcfe}
+  .tag{
+    display:inline-block; background:var(--accent-l); color:var(--accent-d);
+    border-radius:999px; padding:2px 12px; font-size:13px; font-weight:600; margin-right:6px;
+  }
+  .tip{
+    background:#f3f8f4; border-left:4px solid var(--ok); padding:12px 16px;
+    border-radius:6px; margin:14px 0; font-size:15px;
+  }
+  .warn{
+    background:#fdf6ef; border-left:4px solid #c46a12; padding:12px 16px;
+    border-radius:6px; margin:14px 0; font-size:15px;
+  }
+  .step{
+    display:flex; gap:14px; margin:14px 0; align-items:flex-start;
+  }
+  .step .n{
+    flex:0 0 auto; width:30px; height:30px; border-radius:50%; background:var(--accent);
+    color:#fff; font-weight:700; text-align:center; line-height:30px; font-size:15px;
+  }
+  .step .t{flex:1}
+  .step .t b{display:block; margin-bottom:2px}
+  .q{font-weight:600; margin:16px 0 2px; color:var(--accent-d)}
+  .a{margin:0 0 4px; color:var(--text)}
+  nav.toc{
+    background:#fbfcfe; border:1px dashed var(--border); border-radius:8px;
+    padding:14px 20px; margin:16px 0;
+  }
+  nav.toc b{display:block; margin-bottom:6px; color:var(--muted); font-size:14px}
+  nav.toc a{color:var(--accent); text-decoration:none; margin-right:18px; font-size:15px}
+  nav.toc a:hover{text-decoration:underline}
+  footer{
+    max-width:920px; margin:0 auto 50px; padding:0 16px; color:var(--muted); font-size:14px;
+    line-height:2;
+  }
+  footer a{color:var(--accent)}
+  .kbd{border:1px solid var(--border); border-bottom-width:2px; border-radius:4px;
+    padding:0 6px; background:#f7f9fc; font-size:13px}
+  @media print{
+    body{background:#fff}
+    header{background:#fff; color:#000; border-bottom:2px solid var(--accent)}
+    header .sub{color:#444}
+    .card{box-shadow:none; page-break-inside:avoid}
+    nav.toc{display:none}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <h1>一键Word公文格式规范 · 使用说明</h1>
+    <div class="sub">
+      版本 v1.0　·　作者 <b>不了的传说</b><br>
+      一句话：把 Word 文档一键排成标准公文，<b>纯本地处理、不联网</b><br>
+      更多信息见抖音号 <b>dyrkfcbeufuj</b>、微信号 <b>cn_sbl</b>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <nav class="toc">
+    <b>目录</b>
+    <a href="#start">三步上手</a>
+    <a href="#standards">两套规范</a>
+    <a href="#options">可选项</a>
+    <a href="#faq">常见问题</a>
+    <a href="#notice">免责声明</a>
+    <a href="#license">许可</a>
+  </nav>
+
+  <section class="card" id="start">
+    <h2>一、三步上手</h2>
+
+    <div class="step"><div class="n">1</div><div class="t">
+      <b>双击运行</b>
+      双击 <code>一键Word公文格式规范.exe</code>。<br>
+      免安装：不需要装 Python，也不需要安装本工具；不需要联网。
+    </div></div>
+
+    <div class="step"><div class="n">2</div><div class="t">
+      <b>选规范、选文件</b>
+      ① 选择规范标准 —— 默认是「党政机关公文格式 GB/T 9704—2012」；<br>
+      ② 选择要处理的文件或文件夹 —— 可一次选多个文件，也可选整个文件夹。
+    </div></div>
+
+    <div class="step"><div class="n">3</div><div class="t">
+      <b>点「开始处理」</b>
+      点左下角「开始处理」，稍等几秒即完成。原文件会自动备份到同目录的
+      <code>_backup</code> 文件夹。
+    </div></div>
+
+    <div class="tip">
+      <b>建议第一次这样试：</b>点①里的「规范详情与选项…」→ 把「处理方式」改成
+      「演练（不写文件）」→ 跑一遍看结果对不对 → 再改回「正式处理」。
+    </div>
+  </section>
+
+  <section class="card" id="standards">
+    <h2>二、两套规范分别是什么</h2>
+
+    <h3><span class="tag">默认</span>党政机关公文格式 GB/T 9704—2012（现行有效版本）</h3>
+    <table>
+      <tbody>
+        <tr><th style="width:132px">纸张与页边距</th><td>A4；上 37 / 下 35 / 左 28 / 右 26 毫米（版心 156×225 毫米）</td></tr>
+        <tr><th>行距</th><td>固定值 28.95 磅 —— 每面恰好 22 行</td></tr>
+        <tr><th>标题</th><td>二号方正小标宋简体，居中</td></tr>
+        <tr><th>正文</th><td>三号仿宋_GB2312，首行缩进 2 字，两端对齐</td></tr>
+        <tr><th>四层序号</th><td>「一、」黑体　「（一）」楷体　「1.」仿宋　「（1）」仿宋（均三号）</td></tr>
+        <tr><th>主送机关</th><td>标题下空一行，居左顶格，自动识别</td></tr>
+        <tr><th>落款</th><td>成文日期自动转阿拉伯数字；默认按「不加盖印章」编排（署名右空二字、日期首字右移二字），可切换「加盖印章」（日期右空四字、署名居中）</td></tr>
+        <tr><th>页码</th><td>四号半角宋体，数字两侧加一字线；单页码居右空一字、双页码居左空一字</td></tr>
+      </tbody>
+    </table>
+
+    <h3>公司一般规范</h3>
+    <table>
+      <tbody>
+        <tr><th style="width:132px">大标题</th><td>方正小标宋简体二号，居中，与正文之间空一行</td></tr>
+        <tr><th>各级标题</th><td>「一、」黑体　「（一）」仿宋_GB2312　「1.」楷体_GB2312（均三号，缩进 2 字）</td></tr>
+        <tr><th>正文</th><td>仿宋_GB2312 三号，首行缩进 2 字，行距固定值 30 磅</td></tr>
+        <tr><th>表格</th><td>宋体五号；表头加粗、跨页重复；内容上下居中、段前段后 0；先按内容再按窗口自动调整</td></tr>
+        <tr><th>页码</th><td>四号宋体；单页码居右、双页码居左</td></tr>
+        <tr><th>页面</th><td>不改动（保持文档原有页面设置）</td></tr>
+      </tbody>
+    </table>
+
+    <h3>两套规范都会自动处理的事</h3>
+    <ul>
+      <li>标题编号识别与规范化（<code>一、</code>／<code>（一）</code>／<code>1.</code>／<code>（1）</code>），乱号、跳号自动重排</li>
+      <li>手动换行符（<span class="kbd">Shift</span>+<span class="kbd">Enter</span>）转成段落标记</li>
+      <li>清除「用空格顶出来」的假缩进 —— 这样右对齐的落款才真正贴右</li>
+      <li>英文直引号转中文全角引号</li>
+      <li>清除彩色字、加粗等手工格式，统一为规范样式</li>
+      <li>图片、超链接、公式、合并单元格、页码域完整保留</li>
+      <li>可重复运行，结果不会叠加错乱</li>
+    </ul>
+  </section>
+
+  <section class="card" id="options">
+    <h2>三、可选项都在「规范详情与选项…」里</h2>
+    <table>
+      <thead><tr><th style="width:180px">选项</th><th>说明</th></tr></thead>
+      <tbody>
+        <tr><td>处理方式</td><td><b>正式处理</b>（自动备份并改写）／<b>演练</b>（走完整流程但不写文件）／<b>只体检</b>（只看结构不改动）</td></tr>
+        <tr><td>输出位置</td><td><b>原地覆盖</b>／<b>输出到新文件夹</b>（原文件完全不动）</td></tr>
+        <tr><td>设置页码</td><td>两套规范默认都开启</td></tr>
+        <tr><td>处理落款</td><td>识别并排版署名与成文日期</td></tr>
+        <tr><td>落款方式</td><td>不加盖印章（默认）／加盖印章（仅 GB 档案可用）</td></tr>
+        <tr><td>表头加粗并跨页重复</td><td>表格首行（自动跳过合并的表题行）</td></tr>
+        <tr><td>按标准设置页面</td><td>GB 档案默认开启；公司档案默认不改页面</td></tr>
+        <tr><td>严格每行 28 字</td><td>按版心宽度压缩字符间距（仅 GB 档案可选）</td></tr>
+        <tr><td>成文日期转阿拉伯数字</td><td>二〇二五年三月一日 → 2025年3月1日</td></tr>
+        <tr><td>自动转换 .doc</td><td>旧格式先转 .docx（需要本机安装 Word）</td></tr>
+        <tr><td>生成 JSON 报告</td><td>默认关闭，需要时才勾选</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="card" id="faq">
+    <h2>四、常见问题</h2>
+
+    <p class="q">需要安装 Word 吗？</p>
+    <p class="a">处理 <code>.docx</code> 不需要；只有 <code>.doc</code> 旧格式需要本机安装 Word 才能转换。</p>
+
+    <p class="q">字体会不会缺？</p>
+    <p class="a">本工具<b>不附带也不提供任何字体</b>。请确认电脑已安装（且有合法授权）的：方正小标宋简体、黑体、楷体_GB2312、仿宋_GB2312、宋体。</p>
+
+    <p class="q">会把我的文档上传吗？</p>
+    <p class="a">不会。程序不联网，全部处理都在本机完成。</p>
+
+    <p class="q">会不会改坏我的文件？</p>
+    <p class="a">正式处理前自动备份到 <code>_backup</code>，可随时拷回还原；也可用「演练」模式先跑一遍（不写文件）。稳妥起见仍建议另行保存原件。</p>
+
+    <p class="q">杀毒软件报毒或提示未知发布者？</p>
+    <p class="a">这是单文件打包（PyInstaller）的常见误报，加入白名单即可；也可从源码自行打包。</p>
+
+    <p class="q">处理完目录里多出 <code>_backup</code> 文件夹？</p>
+    <p class="a">那是自动备份。确认结果无误后可删除；想还原就把里面的文件拷回原位置。</p>
+
+    <p class="q">界面配色改了，下次启动又变回原样？</p>
+    <p class="a">配色保存在程序旁边的 <code>界面配置.json</code>。若程序放在不可写的位置（只读介质、部分网盘同步目录），会自动改存到 <code>%APPDATA%\WordFormatTool\</code>。</p>
+
+    <p class="q">为什么输出文档里没有作者信息？</p>
+    <p class="a">本工具<b>不会把任何作者信息写入被处理的文档</b>，输出文档只包含规范要求的公文要素与格式。</p>
+  </section>
+
+  <section class="card" id="notice">
+    <h2>五、免责声明</h2>
+    <div class="warn">
+      本工具会批量改写所选文档（正式处理前会自动备份）。使用前请自行确认文件已备份，
+      作者不对使用本工具造成的数据损失承担责任。
+    </div>
+  </section>
+
+  <section class="card" id="license">
+    <h2>六、许可与出处</h2>
+    <p>
+      本项目以 <b>Apache License 2.0</b> 开源，<b>可自由使用、传播及商业使用</b>，
+      请保留署名与出处（作者：不了的传说）。
+    </p>
+    <p>版权所有 © 2025 不了的传说</p>
+  </section>
+
+</main>
+
+<footer>
+  一键Word公文格式规范 v1.0　·　作者：不了的传说<br>
+  更多信息见抖音号 dyrkfcbeufuj、微信号 cn_sbl<br>
+  Apache-2.0 开源许可，可自由使用、传播及商业使用，请保留本署名与出处
+</footer>
+
+</body>
+</html>

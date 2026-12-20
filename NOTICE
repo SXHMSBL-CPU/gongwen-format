@@ -1,0 +1,16 @@
+Word 文档格式规范工具（Gongwen Format Tool）
+Copyright 2025 不了的传说
+
+本产品由 不了的传说 开发。
+
+依据 Apache License 2.0 第 4 条，任何人对本作品的转载、二次分发或衍生发布，
+请保留本 NOTICE 文件，以及源代码与程序界面中的版权声明（署名：不了的传说）。
+
+项目与下载：
+  抖音号：dyrkfcbeufuj
+  微信号：cn_sbl
+
+第三方组件声明：
+  本产品使用了 python-docx（MIT）、pywin32（PSF）、PyInstaller（GPL-2.0 附 Bootloader Exception，
+  该例外明确允许将其打包结果用于任意许可的软件）、Python 标准库与 tkinter（PSF）。
+  本产品不包含任何字体文件；方正小标宋简体等字体需由使用者自行取得合法授权。

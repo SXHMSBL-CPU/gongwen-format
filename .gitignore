@@ -1,0 +1,34 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# 打包产物（exe 只作为 Release 附件发布，不入库）
+build_tmp/
+build/
+dist/
+exe/
+*.spec
+
+# 运行产物
+_backup/
+_format_report_*.json
+
+# 本机个人配置（界面配色 / 真实姓名）
+界面配置.json
+
+# 测试输出
+*.tmp
+*.log
+
+# 编辑器 / 系统
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
+~$*.docx
+
+# 发布产物（Release 附件，不入库）
+release/
